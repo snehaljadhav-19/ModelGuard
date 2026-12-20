@@ -1,0 +1,67 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+backend/.venv/
+backend/.verification-venv/
+.qa/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Runtime databases, MLflow tracking & generated artifacts
+backend/data/modelguard.db
+backend/data/modelguard.db-shm
+backend/data/modelguard.db-wal
+backend/data/mlflow.db
+backend/data/mlflow.db-shm
+backend/data/mlflow.db-wal
+backend/data/mlruns/
+backend/data/artifacts/
+backend/data/raw/
+mlruns/
+*.sqlite
+*.sqlite3
+*.db
+
+# Model binary files (never commit raw models)
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.log
+*.zip

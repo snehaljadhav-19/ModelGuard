@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      MODELGUARD_ENV: ${MODELGUARD_ENV:-production}
+      MODELGUARD_HOST: "0.0.0.0"
+      MODELGUARD_PORT: "8000"
+      MODELGUARD_ADMIN_TOKEN: ${MODELGUARD_ADMIN_TOKEN:?MODELGUARD_ADMIN_TOKEN (>=16 chars) is required for Docker deployment}
+      MODELGUARD_CORS_ORIGINS: ${MODELGUARD_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      MODELGUARD_DB_URL: "sqlite:////app/backend/data/modelguard.db"
+      MODELGUARD_MLFLOW_TRACKING_URI: "sqlite:////app/backend/data/mlflow.db"
+      MODELGUARD_MLFLOW_ARTIFACT_ROOT: "/app/backend/data/mlruns"
+      MODELGUARD_ARTIFACTS_DIR: "/app/backend/data/artifacts"
+      MODELGUARD_RAW_DATA_DIR: "/app/backend/data/raw"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - modelguard_data:/app/backend/data
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  modelguard_data:

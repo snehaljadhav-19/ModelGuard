@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ModelGuard: Migrate DB (Alembic)",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/alembic",
+      "args": ["upgrade", "head"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ModelGuard: Start Backend (FastAPI)",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/uvicorn",
+      "args": ["app.main:app", "--app-dir", "backend", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ModelGuard: Start Frontend (Vite)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ModelGuard: Start Full Stack (Backend + Frontend)",
+      "dependsOn": [
+        "ModelGuard: Start Backend (FastAPI)",
+        "ModelGuard: Start Frontend (Vite)"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "ModelGuard: Run Backend Tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/pytest",
+      "args": ["-v", "backend/tests/"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
